@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheeseberger — The Burger We Named Ourselves After</title>
+<meta name="description" content="Cheeseberger: hand-pressed Angus patties, butter-toasted brioche, and cheddar melted right on the grill. Yes, we know how it's spelled.">
+
+<!-- Google Fonts: chunky diner-slab headline + clean grotesk body + receipt-style mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (used only for the footer social icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  :root{
+    --char:        #1B140F;   /* charcoal grill */
+    --char-soft:   #2A2018;
+    --cream:       #FFF6E8;   /* menu paper */
+    --mustard:     #F4A92B;
+    --ketchup:     #D6452B;
+    --pickle:      #6E8B3D;
+    --cheese:      #FFC84B;
+
+    --display: 'Alfa Slab One', serif;
+    --body: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--body);
+    background:var(--cream);
+    color:var(--char);
+    overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+
+  a{ color:inherit; }
+  :focus-visible{
+    outline:3px solid var(--ketchup);
+    outline-offset:3px;
+  }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(27,20,15,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:var(--display);
+    color:var(--cheese);
+    font-size:1.25rem;
+    letter-spacing:.5px;
+    text-decoration:none;
+  }
+  .nav-cta{
+    background:var(--ketchup); color:var(--cream);
+    font-weight:700; font-size:.85rem; letter-spacing:.5px;
+    padding:10px 20px; border-radius:999px; text-decoration:none;
+    text-transform:uppercase;
+    box-shadow:0 4px 0 #9c2d1b;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-2px); box-shadow:0 6px 0 #9c2d1b; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--char);
+    color:var(--cream);
+    padding:140px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    /* faint grill-grate texture */
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 38px);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center;
+    position:relative; z-index:1;
+  }
+  .eyebrow{
+    font-family:var(--mono); color:var(--mustard);
+    text-transform:uppercase; letter-spacing:2px; font-size:.8rem;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{ content:"// "; }
+  h1.brand{
+    font-family:var(--display);
+    font-size:clamp(2.8rem, 6vw, 5.2rem);
+    line-height:1.02;
+    color:var(--cream);
+    text-shadow:6px 6px 0 var(--ketchup);
+    margin-bottom:22px;
+  }
+  .hero p.sub{
+    font-size:1.15rem; line-height:1.6; max-width:480px;
+    color:#E7DCC9; margin-bottom:32px;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; text-decoration:none; font-weight:700;
+    padding:14px 28px; border-radius:999px; font-size:.95rem;
+    letter-spacing:.3px; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{
+    background:var(--mustard); color:var(--char);
+    box-shadow:0 5px 0 #a9700f;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 7px 0 #a9700f; }
+  .btn-ghost{
+    border:2px solid rgba(255,246,232,.4); color:var(--cream);
+  }
+  .btn-ghost:hover{ border-color:var(--cream); }
+
+  .hero-art{ position:relative; }
+  .hero-art .photo-frame{
+    border-radius:50%;
+    overflow:hidden;
+    aspect-ratio:1/1;
+    border:6px solid var(--mustard);
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+  }
+  .hero-art img{ width:100%; height:100%; object-fit:cover; }
+
+  /* rotated "stamp" badge, like a deli ink stamp */
+  .stamp{
+    position:absolute;
+    top:-18px; right:-10px;
+    width:128px; height:128px;
+    border:3px dashed var(--ketchup);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    transform:rotate(-14deg);
+    background:rgba(214,69,43,.08);
+  }
+  .stamp span{
+    font-family:var(--mono); font-weight:700;
+    color:var(--ketchup); font-size:.62rem;
+    letter-spacing:.5px; line-height:1.3; text-transform:uppercase;
+  }
+
+  .scroll-cue{
+    margin-top:64px; font-family:var(--mono); font-size:.75rem;
+    color:#A89A82; letter-spacing:1px; text-transform:uppercase;
+    display:flex; align-items:center; gap:8px;
+  }
+  .scroll-cue .line{ width:36px; height:1px; background:#A89A82; }
+
+  /* ---------- SECTION HEADINGS (shared) ---------- */
+  .section{ padding:96px 0; }
+  .section-head{ max-width:620px; margin-bottom:56px; }
+  .section-head .eyebrow{ color:var(--ketchup); }
+  .section-head h2{
+    font-family:var(--display);
+    font-size:clamp(1.9rem, 3.4vw, 2.7rem);
+    line-height:1.15;
+  }
+
+  /* ---------- WHY OURS (ticket cards) ---------- */
+  .why{ background:var(--cream); }
+  .ticket-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+  }
+  .ticket{
+    background:#fff;
+    border:1px solid #E7D9BE;
+    border-radius:14px;
+    padding:28px 22px;
+    position:relative;
+  }
+  .ticket::before, .ticket::after{
+    /* perforation dots, top + bottom, like a torn order ticket */
+    content:"";
+    position:absolute; left:18px; right:18px; height:1px;
+    background-image:radial-gradient(circle, #D8C9A8 1.5px, transparent 1.6px);
+    background-size:10px 1px;
+  }
+  .ticket::before{ top:14px; }
+  .ticket::after{ bottom:14px; }
+  .ticket .icon{
+    width:46px; height:46px; margin-bottom:18px;
+    color:var(--ketchup);
+  }
+  .ticket h3{
+    font-size:1.05rem; margin-bottom:10px; font-weight:800;
+  }
+  .ticket p{
+    font-size:.92rem; line-height:1.55; color:#5C4F3E;
+  }
+  .ticket .tag{
+    display:block; margin-top:16px; font-family:var(--mono);
+    font-size:.7rem; color:var(--pickle); letter-spacing:.5px;
+  }
+
+  /* ---------- BUILD STACK (signature scroll element) ---------- */
+  .stack-section{
+    background:var(--char); color:var(--cream);
+    text-align:center;
+  }
+  .stack-section .section-head{ margin-inline:auto; text-align:center; }
+  .burger-stack{
+    display:flex; flex-direction:column; align-items:center;
+    max-width:300px; margin:0 auto;
+  }
+  .layer{
+    width:260px; height:36px;
+    border-radius:18px;
+    margin-top:-10px;
+    opacity:0; transform:translateY(-60px) scale(.9);
+    transition:opacity .55s ease, transform .55s ease;
+    box-shadow:0 6px 10px rgba(0,0,0,.25);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:.68rem; letter-spacing:.5px;
+    text-transform:uppercase; color:rgba(27,20,15,.55); font-weight:700;
+  }
+  .burger-stack.in .layer{ opacity:1; transform:translateY(0) scale(1); }
+  .layer:nth-child(1){ transition-delay:.05s; }
+  .layer:nth-child(2){ transition-delay:.18s; }
+  .layer:nth-child(3){ transition-delay:.31s; }
+  .layer:nth-child(4){ transition-delay:.44s; }
+  .layer:nth-child(5){ transition-delay:.57s; }
+  .layer:nth-child(6){ transition-delay:.70s; }
+  .layer:nth-child(7){ transition-delay:.83s; }
+
+  .l-bun-top{ background:var(--mustard); height:54px; border-radius:130px 130px 18px 18px; }
+  .l-cheese{ background:var(--cheese); width:280px; clip-path:polygon(0 0,100% 0,96% 100%,4% 100%); height:26px; }
+  .l-patty{ background:#5C3A22; height:30px; }
+  .l-pickle{ background:var(--pickle); width:240px; }
+  .l-onion{ background:#E9E1F2; width:250px; color:rgba(27,20,15,.45); }
+  .l-sauce{ background:var(--ketchup); height:14px; width:250px; }
+  .l-bun-bot{ background:var(--mustard); height:34px; border-radius:18px 18px 60px 60px; }
+
+  .stack-caption{
+    margin-top:36px; font-family:var(--mono); font-size:.8rem;
+    color:#C9BBA1; letter-spacing:.5px;
+  }
+
+  /* ---------- STORY ---------- */
+  .story{ background:var(--cream); }
+  .story-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;
+  }
+  .story-card{
+    background:var(--char); color:var(--cream);
+    border-radius:18px; padding:42px;
+    position:relative;
+  }
+  .story-card .big-quote{
+    font-family:var(--display); font-size:1.6rem; line-height:1.3;
+    color:var(--mustard);
+  }
+  .story p{
+    font-size:1.05rem; line-height:1.75; color:#4A3E2E; margin-bottom:18px;
+  }
+  .story strong{ color:var(--ketchup); }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:var(--ketchup); color:var(--cream);
+    text-align:center;
+  }
+  .cta h2{
+    font-family:var(--display); font-size:clamp(2rem,4vw,3.2rem);
+    margin-bottom:18px;
+  }
+  .cta p{ font-size:1.05rem; opacity:.92; margin-bottom:34px; }
+  .cta .btn-primary{ box-shadow:0 5px 0 #1B140F33, 0 5px 0 #9c2d1b; }
+  .cta-meta{
+    margin-top:48px; display:flex; justify-content:center; gap:48px;
+    font-family:var(--mono); font-size:.8rem; flex-wrap:wrap;
+  }
+  .cta-meta div span{ display:block; opacity:.7; margin-bottom:4px; text-transform:uppercase; letter-spacing:1px; font-size:.7rem;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--char); color:#A89A82;
+    padding:48px 0 32px;
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:20px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    padding-bottom:28px; margin-bottom:20px;
+  }
+  .footer-row .logo{ font-size:1.1rem; }
+  .socials{ display:flex; gap:16px; font-size:1.1rem; }
+  .socials a{ color:#A89A82; transition:color .15s ease; }
+  .socials a:hover{ color:var(--mustard); }
+  .fine{ font-size:.78rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .fine a{ text-decoration:underline; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .ticket-grid{ grid-template-columns:repeat(2,1fr); }
+    .story-grid{ grid-template-columns:1fr; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; max-width:280px; margin:0 auto; }
+  }
+  @media (max-width:560px){
+    .ticket-grid{ grid-template-columns:1fr; }
+    .hero{ padding-top:120px; }
+    h1.brand{ text-shadow:4px 4px 0 var(--ketchup); }
+    .cta-meta{ gap:28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">Cheeseberger</a>
+    <a href="#order" class="nav-cta">Order Now</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">est. when we got hungry</p>
+        <h1 class="brand">CHEESE&shy;BERGER</h1>
+        <p class="sub">
+          Yes, we know how it's spelled. We named the whole place after
+          the one thing we refuse to mess up — so it had better be good.
+          It is.
+        </p>
+        <div class="hero-actions">
+          <a href="#order" class="btn btn-primary">Order Now</a>
+          <a href="#why" class="btn btn-ghost">Why It's Special</a>
+        </div>
+        <div class="scroll-cue"><span class="line"></span> scroll down, get hungry</div>
+      </div>
+
+      <div class="hero-art">
+        <div class="photo-frame">
+          <!--
+            Free stock photo via Unsplash (no attribution required, license: unsplash.com/license).
+            Swap the URL below for your own burger photo whenever you're ready —
+            just keep the same <img> tag and alt text.
+          -->
+          <img
+            src="media/cheeseburger main.avif"
+            alt="A stacked cheeseburger with melted cheddar, lettuce, and a toasted brioche bun">
+        </div>
+        <div class="stamp"><span>100% Angus<br>Grilled Fresh</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY OURS ================= -->
+  <section class="why section" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">order slip</p>
+        <h2>Why people stop calling it "just a burger"</h2>
+      </div>
+
+      <div class="ticket-grid">
+        <article class="ticket reveal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3c-1.5 2-3 3.2-3 5.4A3 3 0 0 0 12 11a3 3 0 0 0 3-2.6C15 6.2 13.5 5 12 3Z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 15h14M6 15c0 3.3 2.7 6 6 6s6-2.7 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Never-frozen Angus</h3>
+          <p>Hand-pressed every morning, never piped through a machine. If it's not fresh, it doesn't make the grill.</p>
+          <span class="tag">item 01 / patty</span>
+        </article>
+
+        <article class="ticket reveal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 12a8 8 0 1 1 16 0c0 4.4-3.6 7-8 9-4.4-2-8-4.6-8-9Z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 8v4" stroke-linecap="round"/>
+          </svg>
+          <h3>Butter-toasted brioche</h3>
+          <p>Toasted on the flat-top in real butter, not warmed in a microwave. That crackle on the first bite is on purpose.</p>
+          <span class="tag">item 02 / bun</span>
+        </article>
+
+        <article class="ticket reveal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 17h18M5 17V8l7-4 7 4v9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 17v-5M15 17v-5" stroke-linecap="round"/>
+          </svg>
+          <h3>Cheddar melted on the grill</h3>
+          <p>Laid straight onto the patty while it's still cooking, so it melts into every ridge instead of sitting on top.</p>
+          <span class="tag">item 03 / cheese</span>
+        </article>
+
+        <article class="ticket reveal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="8" stroke-linecap="round"/>
+            <path d="M12 8v4l3 2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Sauce we won't write down</h3>
+          <p>Mixed fresh every morning by whoever drew the short straw. The recipe lives in someone's head, on purpose.</p>
+          <span class="tag">item 04 / sauce</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SIGNATURE: BUILD STACK ================= -->
+  <section class="stack-section section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">how it's built</p>
+        <h2>Built in layers. Eaten in seconds.</h2>
+      </div>
+
+      <div class="burger-stack reveal" id="burgerStack">
+        <div class="layer l-bun-top">brioche, toasted</div>
+        <div class="layer l-cheese">cheddar, melted on-grill</div>
+        <div class="layer l-patty">angus patty, hand-pressed</div>
+        <div class="layer l-pickle">pickles, sliced thick</div>
+        <div class="layer l-onion">red onion, shaved thin</div>
+        <div class="layer l-sauce">house sauce</div>
+        <div class="layer l-bun-bot">brioche, base</div>
+      </div>
+      <p class="stack-caption">average time from order to table: 6 minutes flat.</p>
+    </div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section class="story section">
+    <div class="wrap story-grid">
+      <div class="story-card reveal">
+        <p class="big-quote">"We didn't pick the name. The burger picked it for us."</p>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">the name, explained</p>
+        <h2 style="font-family:var(--display); font-size:1.8rem; margin-bottom:20px;">Why "Cheeseberger"?</h2>
+        <p>
+          It started as a typo on a hand-painted sign, and nobody could
+          bring themselves to fix it. <strong>Cheeseberger</strong> sounded
+          like the burger itself was talking — confident, a little
+          ridiculous, impossible to forget.
+        </p>
+        <p>
+          So we kept the name and decided to live up to it: one menu,
+          one burger done properly, no twelve-page laminated booklet of
+          things we're mediocre at. If you're here for variety, we're
+          the wrong place. If you're here for the burger, sit down.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta section" id="order">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--cream); opacity:.85;">last call</p>
+      <h2>Hungry yet?</h2>
+      <p>Walk in, call it in, or get it dropped at your door.</p>
+      <a href="#" class="btn btn-primary">Order Now</a>
+
+      <div class="cta-meta">
+        <div><span>Hours</span>11:00 – 22:00, daily</div>
+        <div><span>Phone</span>(555) 010-2025</div>
+        <div><span>Address</span>123 Grill Street</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <a href="#top" class="logo">Cheeseberger</a>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="fine wrap" style="padding:0;">
+      <span>© 2026 Cheeseberger. All rights reserved.</span>
+      <span>Photo via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, free to use.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal-on-scroll for any element with .reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  reveals.forEach(el => io.observe(el));
+
+  // Burger-stack assembly is itself a .reveal element, so .in triggers
+  // its own internal layer transitions defined in CSS (staggered delays).
+</script>
+
+</body>
+</html>
